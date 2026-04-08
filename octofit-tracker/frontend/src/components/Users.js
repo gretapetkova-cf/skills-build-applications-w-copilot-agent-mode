@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 
 const Users = () => {
   const [users, setUsers] = useState([]);
-  const endpoint = `${process.env.REACT_APP_CODESPACE_URL}/api/users/`;
+  const codespaceName = process.env.REACT_APP_CODESPACE_NAME;
+  const endpoint = codespaceName
+    ? `https://${codespaceName}-8000.app.github.dev/api/users/`
+    : `${process.env.REACT_APP_CODESPACE_URL}/api/users/`;
 
   useEffect(() => {
     console.log('Fetching Users from:', endpoint);
@@ -17,26 +20,31 @@ const Users = () => {
   }, [endpoint]);
 
   return (
-    <div className="card mb-4">
-      <div className="card-header bg-secondary text-white">
+    <div className="card mb-4 shadow">
+      <div className="card-header bg-secondary text-white d-flex align-items-center justify-content-between">
         <h2 className="h4 mb-0">Users</h2>
+        <button className="btn btn-light btn-sm" disabled title="Add User (coming soon)"><i className="bi bi-plus-circle"></i> Add</button>
       </div>
       <div className="card-body">
         <div className="table-responsive">
-          <table className="table table-striped table-hover">
+          <table className="table table-striped table-hover align-middle">
             <thead className="table-light">
               <tr>
-                <th>#</th>
-                <th>Username</th>
-                <th>Name</th>
+                <th scope="col">#</th>
+                <th scope="col">Username</th>
+                <th scope="col">Name</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
             <tbody>
               {users.map((user, idx) => (
                 <tr key={user.id || idx}>
-                  <td>{user.id || idx + 1}</td>
+                  <th scope="row">{user.id || idx + 1}</th>
                   <td>{user.username || '-'}</td>
                   <td>{user.name || '-'}</td>
+                  <td>
+                    <button className="btn btn-outline-primary btn-sm me-2" disabled title="View (coming soon)"><i className="bi bi-eye"></i> View</button>
+                  </td>
                 </tr>
               ))}
             </tbody>

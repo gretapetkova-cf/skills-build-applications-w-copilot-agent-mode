@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 
 const Leaderboard = () => {
   const [leaders, setLeaders] = useState([]);
-  const endpoint = `${process.env.REACT_APP_CODESPACE_URL}/api/leaderboard/`;
+  const codespaceName = process.env.REACT_APP_CODESPACE_NAME;
+  const endpoint = codespaceName
+    ? `https://${codespaceName}-8000.app.github.dev/api/leaderboard/`
+    : `${process.env.REACT_APP_CODESPACE_URL}/api/leaderboard/`;
 
   useEffect(() => {
     console.log('Fetching Leaderboard from:', endpoint);
@@ -17,26 +20,31 @@ const Leaderboard = () => {
   }, [endpoint]);
 
   return (
-    <div className="card mb-4">
-      <div className="card-header bg-success text-white">
+    <div className="card mb-4 shadow">
+      <div className="card-header bg-success text-white d-flex align-items-center justify-content-between">
         <h2 className="h4 mb-0">Leaderboard</h2>
+        <button className="btn btn-light btn-sm" disabled title="Refresh (coming soon)"><i className="bi bi-arrow-clockwise"></i> Refresh</button>
       </div>
       <div className="card-body">
         <div className="table-responsive">
-          <table className="table table-striped table-hover">
+          <table className="table table-striped table-hover align-middle">
             <thead className="table-light">
               <tr>
-                <th>#</th>
-                <th>Name</th>
-                <th>Score</th>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Score</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
             <tbody>
               {leaders.map((leader, idx) => (
                 <tr key={leader.id || idx}>
-                  <td>{leader.id || idx + 1}</td>
+                  <th scope="row">{leader.id || idx + 1}</th>
                   <td>{leader.name || '-'}</td>
                   <td>{leader.score || '-'}</td>
+                  <td>
+                    <button className="btn btn-outline-primary btn-sm me-2" disabled title="View (coming soon)"><i className="bi bi-eye"></i> View</button>
+                  </td>
                 </tr>
               ))}
             </tbody>

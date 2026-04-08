@@ -1,13 +1,24 @@
+
+
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
-// Set REACT_APP_CODESPACE_URL from environment variable or fallback
+// Set REACT_APP_CODESPACE_URL from environment variable or fallback to Codespace URL
 if (!process.env.REACT_APP_CODESPACE_URL) {
-  // You must set REACT_APP_CODESPACE_URL in your .env file for API calls to work
-  console.warn('REACT_APP_CODESPACE_URL is not set. Please set it in your .env file.');
+  // Try to set from window.env or fallback to Codespace URL
+  const codespaceName = window?.env?.REACT_APP_CODESPACE_NAME || process.env.REACT_APP_CODESPACE_NAME;
+  if (codespaceName) {
+    process.env.REACT_APP_CODESPACE_URL = `https://${codespaceName}-8000.app.github.dev`;
+    console.log('Set REACT_APP_CODESPACE_URL to', process.env.REACT_APP_CODESPACE_URL);
+  } else {
+    console.warn('REACT_APP_CODESPACE_URL is not set. Please set it in your .env file.');
+  }
+} else {
+  console.log('REACT_APP_CODESPACE_URL:', process.env.REACT_APP_CODESPACE_URL);
 }
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
